@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,7 +27,7 @@ SECRET_KEY = 'django-insecure-j-+lan7i=07((+&rze!%5!uf4(1w1v5^_@4a#opek_hzprqc%2
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True 
 
-ALLOWED_HOSTS = ['127.0.0.1']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'corsheaders',
     'rest_framework',
+    'rest_framework_simplejwt',
     'app',
 ]
 
@@ -123,6 +125,28 @@ STATIC_URL = 'cover/'
 STATICFILES_DIRS = [BASE_DIR / 'cover']
 
 
-CORS_ALLOWED_ORIGIN = [
-    "http://localhost:5173"
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
 ]
+
+CORS_ALLOWED_HEADER = [
+    'authorization'
+]
+
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_AUTHENTICATION' : (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    )
+
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME" : timedelta(days=300),
+    "REFRESH_TOKEN_LIFETIME" : timedelta(days=300),
+    "AUTH_HEADER_TYPES" : ('Bearer',),
+}
