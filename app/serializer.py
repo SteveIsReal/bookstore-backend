@@ -6,11 +6,12 @@ class BookSerializer(serializers.ModelSerializer):
         model = Book
         fields = [
             'id',
+            'user',
             'title',
             'author',
             'description',
             'price',
-            'stocks',
+            'stock',
             'coverUrl',
             'likeCount',
             'createAt',
@@ -20,8 +21,9 @@ class BookSerializer(serializers.ModelSerializer):
         read_only_fields = ['createAt']
 
 
+
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['id','name', 'description']
+        fields = ['user','id','name', 'description']
         read_only_fields = ['createAt']
